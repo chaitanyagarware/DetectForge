@@ -1,0 +1,6 @@
+site_name: DetectForge
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md

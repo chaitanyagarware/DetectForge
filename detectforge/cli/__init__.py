@@ -1,0 +1,1 @@
+"""DetectForge command-line interface."""

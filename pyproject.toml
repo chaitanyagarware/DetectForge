@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "detectforge"
+version = "0.1.0"
+description = "AI-powered detection engineering platform for SIEM-agnostic rule generation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Chaitanya Garware" }]
+keywords = ["detection-engineering", "sigma", "siem", "mitre-attack", "security"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = [
+  "typer>=0.12",
+  "rich>=13.0",
+  "PyYAML>=6.0",
+  "pysigma>=1.0",
+  "pysigma-backend-splunk>=2.1.0",
+  "pysigma-backend-kusto>=1.0.1",
+  "pysigma-backend-elasticsearch",
+  "mitreattack-python>=2.0",
+  "nvdlib>=0.7",
+  "stix2>=3.0",
+  "pymisp>=2.4",
+  "openai>=1.0",
+  "anthropic>=0.25",
+  "httpx>=0.27",
+  "jinja2>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.23",
+  "pytest-cov>=5.0",
+  "ruff>=0.5",
+  "mypy>=1.10",
+]
+
+[project.scripts]
+detectforge = "detectforge.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/chaitanyagarware/detectforge"
+Documentation = "https://detectforge.readthedocs.io"
+Repository = "https://github.com/chaitanyagarware/detectforge"
+Issues = "https://github.com/chaitanyagarware/detectforge/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["detectforge"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "ANN", "ASYNC", "S"]
+ignore = ["ANN101", "ANN102"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+packages = ["detectforge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--cov=detectforge --cov-report=term-missing"
